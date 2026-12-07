@@ -8,8 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='27' font-weight='bold' fill='white'%3EPS%3C/text%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--surface2:#f8fafc;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--shadow:0 10px 30px #0f172a0d}
-html.dark{color-scheme:dark;--bg:#0b1120;--surface:#111827;--surface2:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--border:#374151;--shadow:0 14px 35px #0005}
+:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--surface2:#f8fafc;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--shadow:0 10px 30px #0f172a0d;--cal-bg:#ffffff;--cal-border:#d1d5db;--cal-hover:#eef2ff;--cal-active:#4f46e5;--cal-active-fg:#ffffff;--cal-muted:#9ca3af;--cal-accent:#4f46e5}
+html.dark{color-scheme:dark;--bg:#0b1120;--surface:#111827;--surface2:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--border:#374151;--shadow:0 14px 35px #0005;--cal-bg:#2d2d2d;--cal-border:#404040;--cal-hover:#3f3f46;--cal-active:#8ab4f8;--cal-active-fg:#111827;--cal-muted:#737373;--cal-accent:#8ab4f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s,color .25s}
 .surface{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}.surface2{background:var(--surface2);border:1px solid var(--border)}
 .muted{color:var(--muted)}input,select{background:var(--surface2);color:var(--text);border:1px solid var(--border)}input::placeholder{color:var(--muted)}
@@ -22,9 +22,34 @@ html.dark .text-gray-800,html.dark .text-gray-700,html.dark .text-gray-600{color
 .progress{height:9px;border-radius:99px;background:#e5e7eb;overflow:hidden}.progress>span{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .pill{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700}.tab{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}.tab.active{background:#4f46e5;color:white}
 table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface2)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:12px 17px;border-radius:12px;background:#111827;color:#fff;font-size:13px;font-weight:700;box-shadow:0 10px 30px #0003;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;padding:12px 17px;border-radius:12px;background:#111827;color:#fff;font-size:13px;font-weight:700;box-shadow:0 10px 30px #0003;max-width:90vw;text-align:center}
 .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:50;display:grid;place-items:center;padding:16px}
 .modal-backdrop.hidden{display:none}
+
+/* Calendar Popup Picker Styles */
+.cal-trigger{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:11px;padding:11px 12px;font-size:14px;background:var(--surface2);color:var(--text);border:1px solid var(--border);cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s}
+.cal-trigger:hover,.cal-trigger:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f122;outline:none}
+.cal-trigger-header{background:rgba(30,27,75,.65);color:#fff;border-color:rgba(165,180,252,.45);padding:8px 12px;font-size:13px;font-weight:600;width:auto;min-width:170px;gap:10px}
+.cal-popup{position:fixed;z-index:65;width:292px;background:var(--cal-bg);color:var(--text);border:1px solid var(--cal-border);border-radius:6px;padding:14px 14px 10px;box-shadow:0 18px 40px rgba(0,0,0,.45);user-select:none}
+.cal-popup.hidden{display:none}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-title{font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border-radius:4px;cursor:pointer}
+.cal-title:hover{background:var(--cal-hover)}
+.cal-nav{display:flex;align-items:center;gap:6px}
+.cal-nav-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:transparent;border:none;color:var(--text);font-size:16px;cursor:pointer}
+.cal-nav-btn:hover{background:var(--cal-hover)}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.cal-weekdays span{padding:4px 0}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-day{height:36px;display:grid;place-items:center;font-size:14px;border-radius:4px;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--text)}
+.cal-day:hover{background:var(--cal-hover)}
+.cal-day.other-month{color:var(--cal-muted)}
+.cal-day.selected{background:var(--cal-active);color:var(--cal-active-fg);font-weight:700}
+.cal-day.month-pill{height:38px;font-size:12px;font-weight:600}
+.cal-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:4px}
+.cal-foot-btn{background:transparent;border:none;color:var(--cal-accent);font-size:14px;font-weight:500;padding:4px 6px;border-radius:4px;cursor:pointer}
+.cal-foot-btn:hover{background:var(--cal-hover)}
+
 @media(max-width:640px){.card{padding:15px}.mobile-stack{display:grid!important;grid-template-columns:1fr 1fr}.mobile-stack>*{width:100%}.mobile-scroll{overflow-x:auto}header .btn{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -47,7 +72,10 @@ table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px;tex
     <header class="rounded-2xl p-5 sm:p-6 mb-5 bg-gradient-to-r from-indigo-700 to-violet-700 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-white/15 grid place-items-center font-black text-xl">PS</div><div><h1 id="headerTitle" class="text-2xl sm:text-3xl font-black">Pranava Savings</h1><p class="text-indigo-100 text-xs mt-1">Welcome, <span id="displayName" class="font-bold"></span></p></div></div></div>
       <div class="flex flex-wrap items-center gap-2 mobile-stack">
-        <select id="monthSelect" class="rounded-xl px-3 py-2 text-sm font-semibold bg-indigo-800 text-white border border-indigo-400"></select>
+        <button type="button" id="headerMonthPickerBtn" class="cal-trigger cal-trigger-header" onclick="openCalendarFor('headerMonth', this)" aria-label="Select month">
+          <span id="headerMonthLabel">December 2026</span>
+          <span aria-hidden="true">📅</span>
+        </button>
         <button class="btn bg-emerald-500 text-white" onclick="addCustomMonth()">+ Add month</button>
         <button class="btn bg-amber-500 text-white" onclick="openExportModal()">↓ Export CSV</button>
         <button class="btn bg-indigo-950 text-white" onclick="logout()">Logout</button>
@@ -92,7 +120,14 @@ table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px;tex
             <label class="block text-xs font-bold muted">Category<select id="expenseCategory" class="field mt-1"></select></label>
             <label class="block text-xs font-bold muted">Description<input id="expenseDescription" class="field mt-1" required maxlength="100" placeholder="e.g. groceries, petrol"></label>
             <label class="block text-xs font-bold muted">Amount (₹)<input id="expenseAmount" class="field mt-1" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
-            <label class="block text-xs font-bold muted">Date<input id="expenseDate" class="field mt-1" type="date" required></label>
+            <div>
+              <span class="block text-xs font-bold muted mb-1">Date</span>
+              <input id="expenseDate" type="hidden" required>
+              <button type="button" id="expenseDateBtn" class="cal-trigger" onclick="openCalendarFor('expenseDate', this)">
+                <span id="expenseDateLabel">mm/dd/yyyy</span>
+                <span aria-hidden="true">📅</span>
+              </button>
+            </div>
             <button class="btn bg-indigo-600 text-white w-full" type="submit">Add expense</button>
           </form>
         </article>
@@ -111,7 +146,14 @@ table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px;tex
           <form id="savingsForm" class="space-y-3">
             <label class="block text-xs font-bold muted">Description<input id="savingDescription" class="field mt-1" maxlength="100" required placeholder="e.g. monthly savings"></label>
             <label class="block text-xs font-bold muted">Amount (₹)<input id="savingAmount" class="field mt-1" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
-            <label class="block text-xs font-bold muted">Date<input id="savingDate" class="field mt-1" type="date" required></label>
+            <div>
+              <span class="block text-xs font-bold muted mb-1">Date</span>
+              <input id="savingDate" type="hidden" required>
+              <button type="button" id="savingDateBtn" class="cal-trigger" onclick="openCalendarFor('savingDate', this)">
+                <span id="savingDateLabel">mm/dd/yyyy</span>
+                <span aria-hidden="true">📅</span>
+              </button>
+            </div>
             <button class="btn bg-emerald-600 text-white w-full" type="submit">＋ Save deposit</button>
           </form>
         </article>
@@ -159,8 +201,12 @@ table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px;tex
       </div>
 
       <div id="exportMonthGroup">
-        <label class="block text-xs font-bold muted mb-1">Select Month</label>
-        <select id="exportMonthSelect" class="field"></select>
+        <span class="block text-xs font-bold muted mb-1">Pick Month via Calendar</span>
+        <input id="exportMonthValue" type="hidden">
+        <button type="button" id="exportMonthBtn" class="cal-trigger" onclick="openCalendarFor('exportMonth', this)">
+          <span id="exportMonthLabel">December 2026</span>
+          <span aria-hidden="true">📅</span>
+        </button>
         <p id="exportMonthPreview" class="muted text-xs mt-1.5"></p>
       </div>
 
@@ -179,6 +225,33 @@ table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px;tex
         <button type="button" class="btn bg-amber-500 text-white" onclick="runExport()">↓ Download CSV</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Shared Calendar Popup Picker -->
+<div id="calendarPopup" class="cal-popup hidden" role="dialog" aria-label="Calendar date picker">
+  <div class="cal-head">
+    <button type="button" id="calTitleBtn" class="cal-title" onclick="toggleCalMonthGrid()">
+      <span id="calMonthYearLabel">December 2026</span>
+      <span style="font-size:11px">▾</span>
+    </button>
+    <div class="cal-nav">
+      <button type="button" class="cal-nav-btn" onclick="stepCalMonth(-1)" aria-label="Previous month">↑</button>
+      <button type="button" class="cal-nav-btn" onclick="stepCalMonth(1)" aria-label="Next month">↓</button>
+    </div>
+  </div>
+  <div id="calDayView">
+    <div class="cal-weekdays">
+      <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+    </div>
+    <div id="calDaysGrid" class="cal-days"></div>
+  </div>
+  <div id="calMonthView" class="hidden">
+    <div id="calMonthsGrid" class="grid grid-cols-3 gap-1.5"></div>
+  </div>
+  <div class="cal-footer">
+    <button type="button" class="cal-foot-btn" onclick="clearCalDate()">Clear</button>
+    <button type="button" class="cal-foot-btn" onclick="selectCalToday()">Today</button>
   </div>
 </div>
 
@@ -220,6 +293,23 @@ const allSavings=()=>Object.values(store).reduce((s,m)=>s+total(m?.savings||[]),
 const allExpenses=()=>Object.values(store).reduce((s,m)=>s+total(m?.expenses||[]),0);
 const getOrderedMonthKeys=()=>[...months,...Object.keys(store).filter(k=>!months.includes(k)).sort((a,b)=>(parseMonth(a)?.getTime()||0)-(parseMonth(b)?.getTime()||0))];
 
+function formatDisplayDate(iso){
+ if(!iso)return "mm/dd/yyyy";
+ const [y,m,d]=iso.split("-");
+ if(!y||!m||!d)return iso;
+ return `${m}/${d}/${y}`;
+}
+
+function setFieldDate(fieldId, iso){
+ $(fieldId).value=iso||"";
+ if(fieldId==="expenseDate")$("expenseDateLabel").textContent=formatDisplayDate(iso);
+ if(fieldId==="savingDate")$("savingDateLabel").textContent=formatDisplayDate(iso);
+ if(fieldId==="exportMonthValue"){
+  $("exportMonthLabel").textContent=iso||activeMonth;
+  updateExportPreviews();
+ }
+}
+
 function toast(msg,error=false){$("toast").textContent=msg;$("toast").classList.remove("hidden");$("toast").style.background=error?"#b91c1c":"#111827";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2600)}
 function setBusy(id,busy){const b=$(id);if(b){b.disabled=busy;b.classList.toggle("loading",busy)}}
 function userRef(){if(!user)throw Error("Not signed in");return ref(db,`users/${user.uid}/data`)}
@@ -231,8 +321,7 @@ function normalizeStore(raw){
  return result;
 }
 function renderMonthSelect(){
- const s=$("monthSelect");s.innerHTML="";
- getOrderedMonthKeys().forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;if(k===activeMonth)o.selected=true;s.appendChild(o)});
+ $("headerMonthLabel").textContent=activeMonth||"December 2026";
 }
 function currentTotals(){const d=monthData(activeMonth),spent=total(d.expenses||[]),saved=total(d.savings||[]),budget=safeNumber(d.budget)||DEFAULT_BUDGET;return{spent,saved,budget,remaining:budget-spent}}
 function renderOverview(){
@@ -281,8 +370,8 @@ function render(){
  renderMonthSelect();$("budgetCaption").textContent=activeMonth;
  renderOverview();renderExpenses();renderSavings();renderReports();
  const defaultDate=dateForActiveMonth();
- if(!$("expenseDate").value||!dateMatchesActiveMonth($("expenseDate").value))$("expenseDate").value=defaultDate;
- if(!$("savingDate").value||!dateMatchesActiveMonth($("savingDate").value))$("savingDate").value=defaultDate;
+ if(!$("expenseDate").value||!dateMatchesActiveMonth($("expenseDate").value))setFieldDate("expenseDate",defaultDate);
+ if(!$("savingDate").value||!dateMatchesActiveMonth($("savingDate").value))setFieldDate("savingDate",defaultDate);
 }
 function initializeDashboard(){
  $("loginSection").classList.add("hidden");$("dashboard").classList.remove("hidden");$("headerTitle").textContent=(user.displayName||user.email.split("@")[0])+" Savings";$("displayName").textContent=user.displayName||user.email.split("@")[0];
@@ -298,11 +387,10 @@ window.signup=async()=>{const email=$("email").value.trim(),pass=$("password").v
 window.resetPassword=async()=>{const email=$("email").value.trim();if(!email){toast("Enter your account email first.",true);return}try{await sendPasswordResetEmail(auth,email);toast("Password reset email sent.")}catch(err){toast(authMessage(err),true)}};
 function authMessage(e){return({"auth/invalid-credential":"Incorrect email or password.","auth/email-already-in-use":"This email already has an account. Sign in instead.","auth/weak-password":"Password must be at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/too-many-requests":"Too many attempts. Try again later.","auth/user-not-found":"No account found with this email."})[e.code]||e.message}
 onAuthStateChanged(auth,u=>{user=u;if(u)initializeDashboard();else{if(unsubscribe){unsubscribe();unsubscribe=null}$("dashboard").classList.add("hidden");$("loginSection").classList.remove("hidden")}});
-$("monthSelect").addEventListener("change",e=>{activeMonth=e.target.value;render()});
 $("expenseCategory").innerHTML=CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join("");
-const today=new Date().toISOString().slice(0,10);$("expenseDate").value=today;$("savingDate").value=today;
-$("expenseForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number($("expenseAmount").value),description=$("expenseDescription").value.trim();if(!(amount>0)||!description)return;const date=$("expenseDate").value;if(!dateMatchesActiveMonth(date)){toast("Choose a date within "+activeMonth+".",true);return}monthData(activeMonth).expenses.push({id:Date.now()+Math.random(),category:$("expenseCategory").value,description,amount,date,createdAt:Date.now()});queueSave();render();e.target.reset();$("expenseDate").value=today;toast("Expense added.")});
-$("savingsForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number($("savingAmount").value),description=$("savingDescription").value.trim(),date=$("savingDate").value;if(!(amount>0)||!description||!date)return;if(!dateMatchesActiveMonth(date)){toast("Choose a date within "+activeMonth+".",true);return;}monthData(activeMonth).savings.push({id:Date.now()+Math.random(),description,amount,date,createdAt:Date.now()});queueSave();render();e.target.reset();$("savingDate").value=today;toast("Savings deposit added.")});
+const today=new Date().toISOString().slice(0,10);setFieldDate("expenseDate",today);setFieldDate("savingDate",today);
+$("expenseForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number($("expenseAmount").value),description=$("expenseDescription").value.trim();if(!(amount>0)||!description)return;const date=$("expenseDate").value;if(!date){toast("Select an expense date.",true);return}if(!dateMatchesActiveMonth(date)){toast("Choose a date within "+activeMonth+".",true);return}monthData(activeMonth).expenses.push({id:Date.now()+Math.random(),category:$("expenseCategory").value,description,amount,date,createdAt:Date.now()});queueSave();render();e.target.reset();setFieldDate("expenseDate",dateForActiveMonth());toast("Expense added.")});
+$("savingsForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number($("savingAmount").value),description=$("savingDescription").value.trim(),date=$("savingDate").value;if(!(amount>0)||!description||!date)return;if(!dateMatchesActiveMonth(date)){toast("Choose a date within "+activeMonth+".",true);return;}monthData(activeMonth).savings.push({id:Date.now()+Math.random(),description,amount,date,createdAt:Date.now()});queueSave();render();e.target.reset();setFieldDate("savingDate",dateForActiveMonth());toast("Savings deposit added.")});
 document.addEventListener("click",e=>{
  const de=e.target.closest("[data-delete-expense]");if(de){const id=de.dataset.deleteExpense;if(confirm("Delete this expense?")){store[activeMonth].expenses=expenses().filter(x=>String(x.id)!==id);queueSave();render();toast("Expense deleted.")}}
  const ds=e.target.closest("[data-delete-saving]");if(ds){const id=ds.dataset.deleteSaving;if(confirm("Delete this savings deposit?")){store[activeMonth].savings=deposits().filter(x=>String(x.id)!==id);queueSave();render();toast("Savings deposit deleted.")}}
@@ -365,7 +453,7 @@ function downloadMultiMonthCSV(keys, title, filename){
 }
 
 function updateExportPreviews(){
- const m=$("exportMonthSelect").value;
+ const m=$("exportMonthValue").value||activeMonth;
  if(m){
   const d=monthData(m);
   const expCount=(d.expenses||[]).length, savCount=(d.savings||[]).length;
@@ -389,17 +477,7 @@ window.toggleExportInputs=()=>{
 
 window.openExportModal=()=>{
  const orderedKeys=getOrderedMonthKeys();
- const mSel=$("exportMonthSelect");
- mSel.innerHTML="";
- orderedKeys.forEach(k=>{
-  const d=monthData(k);
-  const hasData=(d.expenses||[]).length>0||(d.savings||[]).length>0;
-  const o=document.createElement("option");
-  o.value=k;
-  o.textContent=k+(hasData?" •":"");
-  if(k===activeMonth)o.selected=true;
-  mSel.appendChild(o);
- });
+ setFieldDate("exportMonthValue", activeMonth);
 
  const yearsSet=new Set();
  orderedKeys.forEach(k=>{const y=parseMonth(k)?.getFullYear();if(y)yearsSet.add(y)});
@@ -424,7 +502,7 @@ window.closeExportModal=()=>$("exportModal").classList.add("hidden");
 window.runExport=()=>{
  const scope=$("exportScope").value;
  if(scope==="month"){
-  downloadMonthCSV($("exportMonthSelect").value);
+  downloadMonthCSV($("exportMonthValue").value||activeMonth);
  }else if(scope==="year"){
   const y=Number($("exportYearSelect").value);
   const yKeys=getOrderedMonthKeys().filter(k=>parseMonth(k)?.getFullYear()===y);
@@ -439,10 +517,191 @@ window.runExport=()=>{
  closeExportModal();
 };
 
-$("exportMonthSelect").addEventListener("change",updateExportPreviews);
+/* --- Custom Calendar Popup Logic (Matches Screenshot Style) --- */
+let calTarget=null, calYear=2026, calMonth=11, calMonthMode=false;
+const SHORT_MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function renderCalendarPopup(){
+ $("calMonthYearLabel").textContent=monthKey(calYear,calMonth);
+ $("calDayView").classList.toggle("hidden",calMonthMode);
+ $("calMonthView").classList.toggle("hidden",!calMonthMode);
+
+ if(calMonthMode){
+  $("calMonthsGrid").innerHTML=SHORT_MONTHS.map((mName,idx)=>{
+   const isSel=idx===calMonth;
+   return `<button type="button" class="cal-day month-pill${isSel?" selected":""}" onclick="pickCalMonth(${idx})">${mName}</button>`;
+  }).join("");
+  return;
+ }
+
+ const firstDay=new Date(calYear,calMonth,1).getDay();
+ const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+ const daysInPrev=new Date(calYear,calMonth,0).getDate();
+
+ let selectedIso="";
+ if(calTarget==="expenseDate")selectedIso=$("expenseDate").value;
+ else if(calTarget==="savingDate")selectedIso=$("savingDate").value;
+ else if(calTarget==="exportMonth"){
+  const pm=parseMonth($("exportMonthValue").value||activeMonth);
+  if(pm)selectedIso=`${pm.getFullYear()}-${String(pm.getMonth()+1).padStart(2,"0")}-01`;
+ } else if(calTarget==="headerMonth"){
+  const pm=parseMonth(activeMonth);
+  if(pm)selectedIso=`${pm.getFullYear()}-${String(pm.getMonth()+1).padStart(2,"0")}-01`;
+ }
+
+ const cells=[];
+ for(let i=firstDay-1;i>=0;i--){
+  const dNum=daysInPrev-i;
+  const prevDate=new Date(calYear,calMonth-1,dNum);
+  const iso=`${prevDate.getFullYear()}-${String(prevDate.getMonth()+1).padStart(2,"0")}-${String(prevDate.getDate()).padStart(2,"0")}`;
+  cells.push(`<button type="button" class="cal-day other-month" onclick="pickCalDate('${iso}')">${dNum}</button>`);
+ }
+ for(let dNum=1;dNum<=daysInMonth;dNum++){
+  const iso=`${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(dNum).padStart(2,"0")}`;
+  const isSel=iso===selectedIso;
+  cells.push(`<button type="button" class="cal-day${isSel?" selected":""}" onclick="pickCalDate('${iso}')">${dNum}</button>`);
+ }
+ let nextDay=1;
+ while(cells.length<42){
+  const nextDate=new Date(calYear,calMonth+1,nextDay);
+  const iso=`${nextDate.getFullYear()}-${String(nextDate.getMonth()+1).padStart(2,"0")}-${String(nextDate.getDate()).padStart(2,"0")}`;
+  cells.push(`<button type="button" class="cal-day other-month" onclick="pickCalDate('${iso}')">${nextDay}</button>`);
+  nextDay++;
+ }
+ $("calDaysGrid").innerHTML=cells.join("");
+}
+
+function positionCalendarPopup(anchorEl){
+ const popup=$("calendarPopup");
+ popup.classList.remove("hidden");
+ const rect=anchorEl.getBoundingClientRect();
+ const pw=popup.offsetWidth||292, ph=popup.offsetHeight||340;
+ let left=rect.left;
+ if(left+pw>window.innerWidth-12)left=window.innerWidth-pw-12;
+ if(left<12)left=12;
+ let top=rect.bottom+6;
+ if(top+ph>window.innerHeight-12){
+  top=Math.max(12,rect.top-ph-6);
+ }
+ popup.style.left=left+"px";
+ popup.style.top=top+"px";
+}
+
+window.openCalendarFor=(target, anchorEl)=>{
+ calTarget=target;
+ calMonthMode=(target==="exportMonth"||target==="headerMonth");
+ let baseDate=new Date();
+ if(target==="expenseDate"&&$("expenseDate").value){
+  baseDate=new Date($("expenseDate").value+"T12:00:00");
+ }else if(target==="savingDate"&&$("savingDate").value){
+  baseDate=new Date($("savingDate").value+"T12:00:00");
+ }else if(target==="exportMonth"){
+  const pm=parseMonth($("exportMonthValue").value||activeMonth);
+  if(pm)baseDate=pm;
+ }else if(target==="headerMonth"){
+  const pm=parseMonth(activeMonth);
+  if(pm)baseDate=pm;
+ }
+ if(Number.isNaN(baseDate.getTime()))baseDate=new Date();
+ calYear=baseDate.getFullYear();
+ calMonth=baseDate.getMonth();
+ renderCalendarPopup();
+ positionCalendarPopup(anchorEl);
+};
+
+window.closeCalendarPopup=()=>{
+ $("calendarPopup").classList.add("hidden");
+ calTarget=null;
+};
+
+window.stepCalMonth=(delta)=>{
+ const d=new Date(calYear,calMonth+delta,1);
+ calYear=d.getFullYear();
+ calMonth=d.getMonth();
+ renderCalendarPopup();
+};
+
+window.toggleCalMonthGrid=()=>{
+ calMonthMode=!calMonthMode;
+ renderCalendarPopup();
+};
+
+window.pickCalMonth=(mIdx)=>{
+ calMonth=mIdx;
+ const key=monthKey(calYear,calMonth);
+ if(calTarget==="exportMonth"){
+  if(!store[key])store[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};
+  setFieldDate("exportMonthValue",key);
+  closeCalendarPopup();
+ }else if(calTarget==="headerMonth"){
+  if(!store[key])store[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};
+  activeMonth=key;
+  queueSave();
+  render();
+  closeCalendarPopup();
+ }else{
+  calMonthMode=false;
+  renderCalendarPopup();
+ }
+};
+
+window.pickCalDate=(iso)=>{
+ const d=new Date(iso+"T12:00:00");
+ const key=monthKey(d.getFullYear(),d.getMonth());
+ if(calTarget==="expenseDate"){
+  if(!store[key])store[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};
+  activeMonth=key;
+  setFieldDate("expenseDate",iso);
+  render();
+ }else if(calTarget==="savingDate"){
+  if(!store[key])store[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};
+  activeMonth=key;
+  setFieldDate("savingDate",iso);
+  render();
+ }else if(calTarget==="exportMonth"){
+  if(!store[key])store[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};
+  setFieldDate("exportMonthValue",key);
+ }else if(calTarget==="headerMonth"){
+  if(!store[key])store[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};
+  activeMonth=key;
+  queueSave();
+  render();
+ }
+ closeCalendarPopup();
+};
+
+window.clearCalDate=()=>{
+ if(calTarget==="expenseDate")setFieldDate("expenseDate","");
+ else if(calTarget==="savingDate")setFieldDate("savingDate","");
+ else if(calTarget==="exportMonth")setFieldDate("exportMonthValue",activeMonth);
+ closeCalendarPopup();
+};
+
+window.selectCalToday=()=>{
+ const now=new Date();
+ const iso=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+ if(calTarget==="exportMonth"||calTarget==="headerMonth"){
+  pickCalMonth(now.getMonth());
+ }else{
+  pickCalDate(iso);
+ }
+};
+
+document.addEventListener("click",e=>{
+ const popup=$("calendarPopup");
+ if(popup.classList.contains("hidden"))return;
+ if(e.target.closest("#calendarPopup")||e.target.closest(".cal-trigger"))return;
+ closeCalendarPopup();
+});
+
 $("exportYearSelect").addEventListener("change",updateExportPreviews);
 $("exportModal").addEventListener("click",e=>{if(e.target===$("exportModal"))closeExportModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("exportModal").classList.contains("hidden"))closeExportModal()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  if(!$("calendarPopup").classList.contains("hidden"))closeCalendarPopup();
+  else if(!$("exportModal").classList.contains("hidden"))closeExportModal();
+ }
+});
 
 window.showTab=id=>{document.querySelectorAll(".tab-panel").forEach(p=>p.classList.add("hidden"));$("tab-"+id).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="reports")renderReports()};
 $("reportYear").innerHTML=Array.from({length:END_YEAR-START_YEAR+1},(_,i)=>`<option value="${START_YEAR+i}">${START_YEAR+i}</option>`).join("");$("reportYear").value=Math.min(END_YEAR,Math.max(START_YEAR,new Date().getFullYear()));$("reportYear").addEventListener("change",renderReports);
