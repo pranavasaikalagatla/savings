@@ -1,886 +1,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pranava Savings Page</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white'%3EPS%3C/text%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#4f46e5" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f3f4f6;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --input: #f8fafc;
-      --shadow: 0 10px 30px rgba(15, 23, 42, .08);
-    }
-
-    html.dark {
-      color-scheme: dark;
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #374151;
-      --input: #1f2937;
-      --shadow: 0 14px 35px rgba(0, 0, 0, .35);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background-color .25s ease, color .25s ease;
-      overflow-x: hidden;
-    }
-
-    .theme-surface { background: var(--surface) !important; border-color: var(--border) !important; }
-    .theme-input { background: var(--input) !important; color: var(--text) !important; border-color: var(--border) !important; }
-    .theme-text { color: var(--text) !important; }
-    .theme-muted { color: var(--muted) !important; }
-
-    /* Tailwind utility overrides for true class-based dark mode. */
-    html.dark .bg-white { background-color: var(--surface) !important; }
-    html.dark .bg-gray-50 { background-color: var(--surface-2) !important; }
-    html.dark .bg-gray-100 { background-color: #273244 !important; }
-    html.dark .bg-gray-200 { background-color: #374151 !important; }
-    html.dark .bg-indigo-50,
-    html.dark .bg-indigo-50\/50 { background-color: #1e293b !important; }
-    html.dark .text-gray-800,
-    html.dark .text-gray-700,
-    html.dark .text-gray-600 { color: var(--text) !important; }
-    html.dark .text-gray-500,
-    html.dark .text-gray-400 { color: var(--muted) !important; }
-    html.dark .border-gray-100,
-    html.dark .border-gray-200 { border-color: var(--border) !important; }
-    html.dark .border-indigo-100 { border-color: #334155 !important; }
-    html.dark .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: var(--border) !important; }
-    html.dark input::placeholder { color: #94a3b8 !important; }
-    html.dark select { color: #f3f4f6 !important; }
-
-    /* Login / dashboard entrance */
-    .page-enter { animation: pageEnter .55s cubic-bezier(.22,1,.36,1) both; }
-    .login-card { animation: loginIn .65s cubic-bezier(.22,1,.36,1) both; }
-    .dashboard-enter { animation: dashboardIn .5s ease-out both; }
-
-    @keyframes pageEnter {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes loginIn {
-      0% { opacity: 0; transform: translateY(22px) scale(.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes dashboardIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes expenseIn {
-      from { opacity: 0; transform: translateY(12px) scale(.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes pop {
-      0% { transform: scale(.92); opacity: .5; }
-      70% { transform: scale(1.04); }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .expense-new { animation: expenseIn .4s cubic-bezier(.22,1,.36,1) both; }
-    .value-pop { animation: pop .35s ease-out both; }
-    .success-pulse { animation: pop .35s ease-out both; }
-
-    .theme-transition,
-    .theme-transition * {
-      transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease !important;
-    }
-
-    .ps-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #fff;
-      font-weight: 900;
-      font-size: 25px;
-      letter-spacing: -1.5px;
-      box-shadow: 0 12px 28px rgba(79, 70, 229, .28);
-      position: relative;
-      overflow: hidden;
-      user-select: none;
-      animation: logoFloat 3.5s ease-in-out infinite;
-    }
-    .ps-logo::after {
-      content: "";
-      position: absolute;
-      width: 38px;
-      height: 38px;
-      right: -13px;
-      bottom: -14px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.16);
-    }
-    .ps-logo span { position: relative; z-index: 1; }
-    @keyframes logoFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-3px) rotate(1deg); }
-    }
-
-    .theme-toggle {
-      width: 42px; height: 42px; border-radius: 9999px;
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(255,255,255,.25);
-      background: rgba(255,255,255,.12);
-      color: white; cursor: pointer;
-      transition: transform .2s ease, background .2s ease;
-      flex: 0 0 auto;
-    }
-    .theme-toggle:hover { transform: rotate(12deg) scale(1.04); background: rgba(255,255,255,.2); }
-
-    button, input, select { -webkit-tap-highlight-color: transparent; }
-    button { touch-action: manipulation; }
-    button:active { transform: scale(.98); }
-
-    .loading-btn { pointer-events: none; opacity: .8; }
-    .loading-btn::after {
-      content: "";
-      width: 15px; height: 15px;
-      margin-left: 8px;
-      border: 2px solid currentColor;
-      border-right-color: transparent;
-      border-radius: 50%;
-      display: inline-block;
-      vertical-align: -2px;
-      animation: spin .7s linear infinite;
-    }
-
-    /* Mobile */
-    @media (max-width: 640px) {
-      body { padding: 12px !important; }
-      #loginSection { padding: 22px !important; border-radius: 22px !important; }
-      #dashboardSection header { padding: 16px !important; border-radius: 18px !important; align-items: stretch !important; }
-      #dashboardSection header h1 { font-size: 1.45rem !important; line-height: 1.2; }
-      #dashboardSection header > div:last-child {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px !important;
-      }
-      #dashboardSection header > div:last-child > * { width: 100%; min-width: 0; }
-      #monthSelect { min-height: 42px; }
-      #dashboardSection .grid { gap: 14px !important; }
-      #dashboardSection .p-6 { padding: 16px !important; }
-      #dashboardSection .p-5 { padding: 15px !important; }
-      #dashboardSection table { min-width: 620px; }
-      #dashboardSection .overflow-x-auto { -webkit-overflow-scrolling: touch; }
-      #entryForm input { min-height: 44px; }
-      #entryForm button { min-height: 44px; }
-      #categoryList button { min-height: 44px; }
-      .theme-toggle { width: 40px; height: 40px; }
-      .ps-logo { width: 66px; height: 66px; border-radius: 20px; font-size: 23px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranava Savings page</title>
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='27' font-weight='bold' fill='white'%3EPS%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--surface2:#f8fafc;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--shadow:0 10px 30px #0f172a0d}
+html.dark{color-scheme:dark;--bg:#0b1120;--surface:#111827;--surface2:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--border:#374151;--shadow:0 14px 35px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s,color .25s}
+.surface{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}.surface2{background:var(--surface2);border:1px solid var(--border)}
+.muted{color:var(--muted)}input,select{background:var(--surface2);color:var(--text);border:1px solid var(--border)}input::placeholder{color:var(--muted)}
+html.dark .text-gray-800,html.dark .text-gray-700,html.dark .text-gray-600{color:var(--text)!important}html.dark .text-gray-500,html.dark .text-gray-400{color:var(--muted)!important}html.dark .bg-white{background:var(--surface)!important}html.dark .bg-gray-50{background:var(--surface2)!important}html.dark .border-gray-100,html.dark .border-gray-200{border-color:var(--border)!important}
+.logo{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;font-weight:900;font-size:22px;box-shadow:0 10px 25px #4f46e544;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3px) rotate(1deg)}}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes pop{0%{transform:scale(.96)}70%{transform:scale(1.025)}100%{transform:scale(1)}}@keyframes spin{to{transform:rotate(360deg)}}
+.enter{animation:enter .45s ease-out both}.pop{animation:pop .3s ease-out}.loading{opacity:.75;pointer-events:none}.loading:after{content:"";display:inline-block;width:13px;height:13px;margin-left:9px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+.btn{border-radius:12px;padding:10px 14px;font-weight:700;font-size:13px;transition:transform .18s,filter .18s;cursor:pointer}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+.card{border-radius:18px;padding:20px}.field{width:100%;border-radius:11px;padding:11px 12px;font-size:14px;outline:none}.field:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f122}
+.progress{height:9px;border-radius:99px;background:#e5e7eb;overflow:hidden}.progress>span{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.pill{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700}.tab{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}.tab.active{background:#4f46e5;color:white}
+table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface2)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:12px 17px;border-radius:12px;background:#111827;color:#fff;font-size:13px;font-weight:700;box-shadow:0 10px 30px #0003;max-width:90vw;text-align:center}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:50;display:grid;place-items:center;padding:16px}
+.modal-backdrop.hidden{display:none}
+@media(max-width:640px){.card{padding:15px}.mobile-stack{display:grid!important;grid-template-columns:1fr 1fr}.mobile-stack>*{width:100%}.mobile-scroll{overflow-x:auto}header .btn{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body class="p-4 md:p-8 max-w-5xl mx-auto text-gray-800 flex flex-col min-h-screen justify-between">
-
-  <!-- ================= PROFILE / LOGIN SECTION ================= -->
-  <div id="loginSection" class="my-auto max-w-md w-full mx-auto bg-white p-8 rounded-3xl shadow-xl border border-gray-100 theme-surface login-card page-enter">
-    <div class="flex justify-end -mb-2">
-      <button type="button" class="theme-toggle !text-gray-700 dark:!text-gray-100 !bg-gray-100 dark:!bg-gray-800 !border-gray-200 dark:!border-gray-700"
-              onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle theme">
-        <span id="themeIcon">🌙</span>
-      </button>
-    </div>
-    <div class="text-center mb-6">
-      <div class="ps-logo mb-3" aria-label="Pranava Savings logo">
-        <span>PS</span>
-      </div>
-      <h1 class="text-2xl font-extrabold text-gray-800">Savings page</h1>
-      <p class="text-xs text-gray-500 mt-1">Sign in to access your secure cloud savings tracker</p>
-    </div>
-
-    <!-- Login Form -->
-    <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-      <div>
-        <label class="block text-xs font-semibold text-gray-600 mb-1">Email</label>
-        <input type="email" id="loginEmail" required placeholder="Enter your email" class="w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-gray-50 theme-input" />
-      </div>
-      <div>
-        <div class="flex justify-between items-center mb-1">
-          <label class="block text-xs font-semibold text-gray-600">Password</label>
-          <button type="button" onclick="showResetPassword()" class="text-xs text-indigo-600 hover:underline font-semibold">Forgot Password?</button>
-        </div>
-        <input type="password" id="loginPassword" required placeholder="Enter your password" class="w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-gray-50 theme-input" />
-      </div>
-
-      <div class="flex gap-2 pt-2">
-        <button id="loginButton" type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl shadow transition text-sm">
-          Open Tracker
-        </button>
-        <button id="newUserButton" type="button" onclick="handleNewUser()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl shadow transition text-lg flex items-center justify-center" title="Create / Add Profile">
-          +
-        </button>
-      </div>
+<body class="min-h-screen">
+<main class="max-w-6xl mx-auto p-3 sm:p-6">
+  <section id="loginSection" class="surface enter max-w-md mx-auto mt-10 sm:mt-20 rounded-3xl p-7 sm:p-9">
+    <div class="flex justify-end"><button class="btn surface2" type="button" onclick="toggleTheme()" aria-label="Toggle theme"><span id="loginThemeIcon">🌙</span></button></div>
+    <div class="text-center flex flex-col items-center mb-7"><div class="logo mb-4">PS</div><h1 class="text-2xl font-black">Pranava Savings</h1><p class="muted text-xs mt-1">Your personal money dashboard</p></div>
+    <form id="loginForm" class="space-y-4">
+      <label class="block text-xs font-bold muted">Email<input id="email" class="field mt-1" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+      <label class="block text-xs font-bold muted">Password<input id="password" class="field mt-1" type="password" autocomplete="current-password" required minlength="6" placeholder="Your password"></label>
+      <div class="flex justify-between text-xs"><button type="button" class="text-indigo-500 font-bold" onclick="resetPassword()">Forgot password?</button><span class="muted">New user? Create an account below</span></div>
+      <div class="grid grid-cols-2 gap-2"><button id="loginBtn" class="btn bg-indigo-600 text-white" type="submit">Sign in</button><button id="signupBtn" class="btn bg-emerald-600 text-white" type="button" onclick="signup()">Create account</button></div>
     </form>
+    <p class="muted text-xs text-center mt-5">Your data is stored in your Firebase account.</p>
+  </section>
 
-    <!-- Reset Password Form (Hidden Initially) -->
-    <form id="resetForm" onsubmit="handleResetPassword(event)" class="space-y-4 hidden">
-      <div class="border-b pb-2 mb-3">
-        <h3 class="font-bold text-gray-800 text-sm">Reset Password</h3>
-        <p class="text-xs text-gray-400">Enter your account email to receive a password reset link</p>
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-gray-600 mb-1">Email</label>
-        <input type="email" id="resetEmail" required placeholder="Enter your account email" class="w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-gray-50 theme-input" />
-      </div>
-      <div class="flex gap-2 pt-2">
-        <button id="resetButton" type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl shadow transition text-sm">
-          Send Reset Email
-        </button>
-        <button type="button" onclick="showLogin()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold px-4 py-2.5 rounded-xl transition text-xs">
-          Cancel
-        </button>
-      </div>
-    </form>
-  </div>
-
-  <!-- ================= MAIN DASHBOARD SECTION ================= -->
-  <div id="dashboardSection" class="hidden">
-    <!-- Header -->
-    <header class="bg-indigo-700 text-white rounded-2xl p-6 shadow-lg mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div>
-        <h1 class="text-3xl font-extrabold" id="mainHeaderTitle">Pranava Savings Page</h1>
-        <p class="text-indigo-200 text-sm mt-1">Welcome, <span id="userDisplayName" class="font-bold underline">User</span>!</p>
-      </div>
-      <div class="flex items-center gap-3 flex-wrap justify-end">
-        <label for="monthSelect" class="font-medium text-sm">Select Month:</label>
-        <select id="monthSelect" onchange="changeMonth(this.value)" class="bg-indigo-800 text-white px-3 py-2 rounded-lg font-semibold outline-none border border-indigo-500 cursor-pointer text-sm">
-        </select>
-        <button onclick="addNewCustomMonth()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1 text-sm">
-          <span>+</span> Add Month
-        </button>
-        <button onclick="exportToCSV()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1 text-sm">
-          📥 Export CSV
-        </button>
-        <button onclick="logout()" class="bg-indigo-900 hover:bg-indigo-950 text-white font-semibold px-3 py-2 rounded-lg transition text-xs">
-          Logout
-        </button>
-        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <span id="dashboardThemeIcon">🌙</span>
-        </button>
+  <section id="dashboard" class="hidden">
+    <header class="rounded-2xl p-5 sm:p-6 mb-5 bg-gradient-to-r from-indigo-700 to-violet-700 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-white/15 grid place-items-center font-black text-xl">PS</div><div><h1 id="headerTitle" class="text-2xl sm:text-3xl font-black">Pranava Savings</h1><p class="text-indigo-100 text-xs mt-1">Welcome, <span id="displayName" class="font-bold"></span></p></div></div></div>
+      <div class="flex flex-wrap items-center gap-2 mobile-stack">
+        <select id="monthSelect" class="rounded-xl px-3 py-2 text-sm font-semibold bg-indigo-800 text-white border border-indigo-400"></select>
+        <button class="btn bg-emerald-500 text-white" onclick="addCustomMonth()">+ Add month</button>
+        <button class="btn bg-amber-500 text-white" onclick="openExportModal()">↓ Export CSV</button>
+        <button class="btn bg-indigo-950 text-white" onclick="logout()">Logout</button>
+        <button class="btn bg-white/15 text-white" onclick="toggleTheme()" aria-label="Toggle theme"><span id="dashThemeIcon">🌙</span></button>
       </div>
     </header>
 
-    <!-- Financial Summary Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-      <div class="bg-white theme-surface p-5 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-blue-500 flex flex-col justify-between">
-        <div>
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Monthly Budget</p>
-          <div class="flex items-center justify-between mt-2">
-            <p class="text-2xl font-black text-gray-800">₹<span id="monthlyBudget">25,000</span></p>
-            <button onclick="editBudgetPrompt()" class="text-xs text-indigo-600 hover:underline font-bold bg-indigo-50 px-2 py-1 rounded">Edit</button>
-          </div>
-        </div>
-      </div>
-      
-      <div class="bg-white theme-surface p-5 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-red-500">
-        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Spent</p>
-        <p class="text-2xl font-black text-red-600 mt-2">₹<span id="totalSpent">0</span></p>
-      </div>
+    <nav class="surface rounded-2xl p-2 flex flex-wrap gap-2 mb-5">
+      <button class="tab active" data-tab="overview" onclick="showTab('overview')">Overview</button>
+      <button class="tab" data-tab="transactions" onclick="showTab('transactions')">Transactions</button>
+      <button class="tab" data-tab="savings" onclick="showTab('savings')">Savings</button>
+      <button class="tab" data-tab="reports" onclick="showTab('reports')">Reports</button>
+    </nav>
 
-      <div class="bg-white theme-surface p-5 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-emerald-500">
-        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Remaining Balance</p>
-        <p class="text-2xl font-black text-emerald-600 mt-2">₹<span id="remainingBalance">25,000</span></p>
+    <section id="tab-overview" class="tab-panel enter">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-5">
+        <article class="surface card border-l-4 border-l-indigo-500"><p class="muted text-xs font-bold uppercase tracking-wide">Monthly budget</p><div class="flex justify-between items-center mt-2"><strong id="budgetValue" class="text-2xl">₹25,000</strong><button class="text-indigo-500 text-xs font-bold" onclick="editBudget()">Edit</button></div><p class="muted text-xs mt-2" id="budgetCaption">Selected month</p></article>
+        <article class="surface card border-l-4 border-l-rose-500"><p class="muted text-xs font-bold uppercase tracking-wide">Expenses this month</p><strong id="spentValue" class="text-2xl block mt-2 text-rose-500">₹0</strong><p class="muted text-xs mt-2">All expense categories</p></article>
+        <article class="surface card border-l-4 border-l-emerald-500"><p class="muted text-xs font-bold uppercase tracking-wide">Budget remaining</p><strong id="remainingValue" class="text-2xl block mt-2 text-emerald-500">₹25,000</strong><p class="muted text-xs mt-2">Budget minus expenses</p></article>
+        <article class="surface card border-l-4 border-l-cyan-500"><p class="muted text-xs font-bold uppercase tracking-wide">Total savings</p><strong id="totalSavingsValue" class="text-2xl block mt-2 text-cyan-500">₹0</strong><p class="muted text-xs mt-2">Across all saved months</p></article>
       </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+        <article class="surface card lg:col-span-2">
+          <div class="flex justify-between items-center gap-2 mb-4"><div><h2 class="font-extrabold">Monthly budget usage</h2><p class="muted text-xs mt-1">Expense progress against your budget</p></div><span id="budgetPercent" class="pill bg-indigo-50 text-indigo-700">0%</span></div>
+          <div class="progress"><span id="budgetProgress" style="width:0;background:linear-gradient(90deg,#6366f1,#8b5cf6)"></span></div>
+          <div class="flex justify-between muted text-xs mt-2"><span id="progressSpent">₹0 spent</span><span id="progressBudget">₹25,000 budget</span></div>
+          <div class="mt-6 grid grid-cols-2 gap-3"><div class="surface2 rounded-xl p-3"><p class="muted text-xs">Savings added this month</p><strong id="monthSavings" class="text-lg text-cyan-500">₹0</strong></div><div class="surface2 rounded-xl p-3"><p class="muted text-xs">Transactions this month</p><strong id="transactionCount" class="text-lg">0</strong></div></div>
+        </article>
+        <article class="surface card"><h2 class="font-extrabold mb-1">Quick actions</h2><p class="muted text-xs mb-4">Manage this month's money</p><button class="btn bg-indigo-600 text-white w-full mb-2" onclick="showTab('transactions')">+ Add expense</button><button class="btn bg-emerald-600 text-white w-full mb-2" onclick="showTab('savings')">+ Add savings</button><button class="btn surface2 w-full" onclick="openExportModal()">Export reports</button></article>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <article class="surface card"><h2 class="font-extrabold mb-3">Category spending</h2><div id="categorySummary" class="space-y-3"></div></article>
+        <article class="surface card"><h2 class="font-extrabold mb-3">Recent activity</h2><div id="recentActivity" class="space-y-2"></div></article>
+      </div>
+    </section>
+
+    <section id="tab-transactions" class="tab-panel hidden enter">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+        <article class="surface card lg:col-span-1">
+          <h2 class="font-extrabold text-lg mb-1">Add expense</h2><p class="muted text-xs mb-4">Expenses reduce your monthly budget. Savings deposits are tracked separately.</p>
+          <form id="expenseForm" class="space-y-3">
+            <label class="block text-xs font-bold muted">Category<select id="expenseCategory" class="field mt-1"></select></label>
+            <label class="block text-xs font-bold muted">Description<input id="expenseDescription" class="field mt-1" required maxlength="100" placeholder="e.g. groceries, petrol"></label>
+            <label class="block text-xs font-bold muted">Amount (₹)<input id="expenseAmount" class="field mt-1" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+            <label class="block text-xs font-bold muted">Date<input id="expenseDate" class="field mt-1" type="date" required></label>
+            <button class="btn bg-indigo-600 text-white w-full" type="submit">Add expense</button>
+          </form>
+        </article>
+        <article class="surface card lg:col-span-2">
+          <div class="flex flex-wrap justify-between gap-2 items-center mb-3"><div><h2 class="font-extrabold text-lg">Expense history</h2><p class="muted text-xs">Entries for the selected month</p></div><button class="text-rose-500 text-xs font-bold" onclick="clearExpenses()">Clear all expenses</button></div>
+          <div class="mobile-scroll"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+          <p id="emptyExpenses" class="muted text-sm text-center py-7 hidden">No expenses recorded for this month.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tab-savings" class="tab-panel hidden enter">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+        <article class="surface card lg:col-span-1">
+          <h2 class="font-extrabold text-lg mb-1">Add savings deposit</h2><p class="muted text-xs mb-4">Savings are independent of expenses and do not reduce your budget.</p>
+          <form id="savingsForm" class="space-y-3">
+            <label class="block text-xs font-bold muted">Description<input id="savingDescription" class="field mt-1" maxlength="100" required placeholder="e.g. monthly savings"></label>
+            <label class="block text-xs font-bold muted">Amount (₹)<input id="savingAmount" class="field mt-1" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+            <label class="block text-xs font-bold muted">Date<input id="savingDate" class="field mt-1" type="date" required></label>
+            <button class="btn bg-emerald-600 text-white w-full" type="submit">＋ Save deposit</button>
+          </form>
+        </article>
+        <article class="surface card lg:col-span-2">
+          <h2 class="font-extrabold text-lg mb-1">Savings overview</h2><p class="muted text-xs mb-4">Accumulated deposits across all months and years.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="surface2 rounded-xl p-4"><p class="muted text-xs">All-time savings</p><strong id="savingsAllTime" class="text-2xl text-emerald-500">₹0</strong></div><div class="surface2 rounded-xl p-4"><p class="muted text-xs">Selected month deposits</p><strong id="savingsThisMonth" class="text-2xl text-cyan-500">₹0</strong></div></div>
+          <div class="mt-5"><div class="flex justify-between text-xs muted mb-2"><span>Monthly savings contribution</span><span id="savingsShare">0%</span></div><div class="progress"><span id="savingsProgress" style="width:0;background:linear-gradient(90deg,#06b6d4,#10b981)"></span></div></div>
+          <div class="mt-5"><h3 class="font-bold text-sm mb-2">Savings history</h3><div class="mobile-scroll"><table><thead><tr><th>Date</th><th>Description</th><th>Deposit</th><th></th></tr></thead><tbody id="savingRows"></tbody></table></div><p id="emptySavings" class="muted text-sm text-center py-5 hidden">No savings deposits for this month.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tab-reports" class="tab-panel hidden enter">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <article class="surface card"><p class="muted text-xs font-bold uppercase">Yearly expenses</p><strong id="yearExpenses" class="text-2xl text-rose-500 block mt-2">₹0</strong></article>
+        <article class="surface card"><p class="muted text-xs font-bold uppercase">Yearly savings</p><strong id="yearSavings" class="text-2xl text-emerald-500 block mt-2">₹0</strong></article>
+        <article class="surface card"><p class="muted text-xs font-bold uppercase">Yearly budget</p><strong id="yearBudget" class="text-2xl block mt-2">₹0</strong></article>
+      </div>
+      <article class="surface card mb-4"><div class="flex flex-wrap justify-between gap-2 items-center mb-4"><div><h2 class="font-extrabold">Yearly trend</h2><p class="muted text-xs">Monthly expenses and savings deposits</p></div><select id="reportYear" class="field max-w-36"></select></div><div id="yearChart" class="space-y-3"></div></article>
+      <article class="surface card"><div class="flex flex-wrap justify-between gap-2 items-center mb-3"><h2 class="font-extrabold">Monthly report</h2><button class="btn bg-amber-500 text-white" onclick="openExportModal()">↓ Export options</button></div><div class="mobile-scroll"><table><thead><tr><th>Month</th><th>Budget</th><th>Expenses</th><th>Remaining</th><th>Savings</th><th>Report</th></tr></thead><tbody id="yearRows"></tbody></table></div></article>
+    </section>
+    <footer class="text-center muted text-xs py-7">Pranava Savings · Your money, clearly tracked</footer>
+  </section>
+</main>
+
+<!-- Export Options Modal -->
+<div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="surface rounded-3xl p-6 sm:p-7 max-w-md w-full pop">
+    <div class="flex justify-between items-center mb-4">
+      <div>
+        <h2 id="exportModalTitle" class="text-lg font-extrabold">Export CSV Report</h2>
+        <p class="muted text-xs mt-0.5">Choose which report period you want to download</p>
+      </div>
+      <button type="button" class="btn surface2 px-3 py-1.5" onclick="closeExportModal()" aria-label="Close modal">✕</button>
     </div>
 
-    <!-- Main Grid: Categories & Add/Edit Area -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-      <div class="bg-white theme-surface p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-1">
-        <h2 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">Categories</h2>
-        <p class="text-xs text-gray-500 mb-3">Click any category to add or edit items:</p>
-        <div id="categoryList" class="space-y-2"></div>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold muted mb-1">Report Type</label>
+        <select id="exportScope" class="field" onchange="toggleExportInputs()">
+          <option value="month">Single Month Report</option>
+          <option value="year">Full Year Report (All 12 Months)</option>
+          <option value="all">All-Time Report (All Recorded Months)</option>
+        </select>
       </div>
 
-      <div class="bg-white theme-surface p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2 flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-center border-b pb-3 mb-4">
-            <h2 id="activeCategoryTitle" class="text-xl font-bold text-indigo-700">Select a Category</h2>
-            <span id="categorySpentBadge" class="hidden bg-indigo-50 text-indigo-700 font-semibold px-3 py-1 rounded-full text-xs">
-              Spent: ₹<span id="activeCategorySpent">0</span>
-            </span>
-          </div>
-
-          <div id="entryForm" class="hidden space-y-6">
-            <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
-              <h3 class="text-xs font-bold text-indigo-900 uppercase tracking-wider mb-3">+ Add New Item</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
-                <input type="text" id="expenseDesc" placeholder="Description (e.g. petrol, oil)" class="sm:col-span-3 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-white theme-surface" />
-                <input type="number" id="expenseAmount" placeholder="Amount (₹)" class="sm:col-span-2 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-white theme-surface" />
-              </div>
-              <button onclick="addExpense()" class="w-full mt-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg shadow transition text-sm">
-                Add Expense & Reduce Budget
-              </button>
-            </div>
-
-            <div>
-              <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Category History & Timestamps</h3>
-              <div id="activeCategoryHistory" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
-            </div>
-          </div>
-
-          <div id="noCategoryPlaceholder" class="py-12 text-center text-gray-400">
-            <p class="text-sm">Click on any category on the left to add, view history, or edit transactions.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Monthly Expense Breakdown Summary -->
-    <div class="bg-white theme-surface p-6 rounded-2xl shadow-sm border border-gray-100 mb-8">
-      <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
-        <h2 class="text-lg font-bold text-gray-800">Overall Category Summary</h2>
-        <div class="flex gap-4 items-center">
-          <button onclick="exportToCSV()" class="text-xs bg-amber-100 text-amber-800 hover:bg-amber-200 font-semibold px-3 py-1.5 rounded-lg transition">
-            📥 Export to Excel (CSV)
-          </button>
-          <button onclick="clearMonthData()" class="text-xs text-red-500 hover:underline">Reset Current Month</button>
-        </div>
+      <div id="exportMonthGroup">
+        <label class="block text-xs font-bold muted mb-1">Select Month</label>
+        <select id="exportMonthSelect" class="field"></select>
+        <p id="exportMonthPreview" class="muted text-xs mt-1.5"></p>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-gray-50 border-b text-xs text-gray-500 uppercase tracking-wider">
-              <th class="p-3">Category</th>
-              <th class="p-3">Items Breakdown & Timestamp</th>
-              <th class="p-3">Total Spent (₹)</th>
-              <th class="p-3 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody id="transactionTable" class="divide-y text-sm text-gray-700"></tbody>
-        </table>
+      <div id="exportYearGroup" class="hidden">
+        <label class="block text-xs font-bold muted mb-1">Select Year</label>
+        <select id="exportYearSelect" class="field"></select>
+        <p id="exportYearPreview" class="muted text-xs mt-1.5"></p>
+      </div>
+
+      <div id="exportAllPreview" class="hidden surface2 rounded-xl p-3 text-xs muted">
+        Downloads all expenses and savings deposits across every month and year that contains data.
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button type="button" class="btn surface2" onclick="closeExportModal()">Cancel</button>
+        <button type="button" class="btn bg-amber-500 text-white" onclick="runExport()">↓ Download CSV</button>
       </div>
     </div>
   </div>
+</div>
 
-  <div id="toast" class="fixed left-1/2 bottom-5 z-50 hidden -translate-x-1/2 px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold bg-gray-900 text-white max-w-[90vw] text-center"></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <footer class="mt-auto py-6 text-center text-xs font-semibold text-gray-500 border-t border-gray-200">
-    Designed by pranav@2026
-  </footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import {getDatabase,ref,set,onValue} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-  <!-- ================= FIREBASE SDK & APPLICATION LOGIC ================= -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+// Keep the existing Firebase project so existing accounts and records remain accessible.
+const firebaseConfig={
+ apiKey:"AIzaSyChpUI8XbG9oEtRseqDpxLy6yF47wJkz0E",
+ authDomain:"save-13686.firebaseapp.com",
+ databaseURL:"https://save-13686-default-rtdb.firebaseio.com/",
+ projectId:"save-13686",
+ storageBucket:"save-13686.firebasestorage.app",
+ messagingSenderId:"321698828209",
+ appId:"1:321698828209:web:d48d56acfd3615b794f790",
+ measurementId:"G-J5VVGV3G96"
+};
+const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
+const DEFAULT_BUDGET=25000,START_YEAR=2026,END_YEAR=2035;
+const CATEGORIES=["Living","Home","Outing","Petrol","Extra Things","Online Deliveries","Snacks","Skin & Hair & Medicines","Movies","Other"];
+const $=id=>document.getElementById(id);
+let user=null,store={},activeMonth="",unsubscribe=null,saveTimer=null,toastTimer=null;
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const monthKey=(y,m)=>new Date(y,m,1).toLocaleString("en-US",{month:"long",year:"numeric"});
+const allMonthKeys=()=>{const a=[];for(let y=START_YEAR;y<=END_YEAR;y++)for(let m=0;m<12;m++)a.push(monthKey(y,m));return a};
+const months=allMonthKeys();
+const parseMonth=k=>{const d=new Date(k+" 1");return Number.isNaN(d.getTime())?null:d};
+const safeNumber=n=>Number.isFinite(Number(n))?Number(n):0;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const expenses=()=>store[activeMonth]?.expenses||[];
+const deposits=()=>store[activeMonth]?.savings||[];
+const monthData=k=>store[k]||{budget:DEFAULT_BUDGET,expenses:[],savings:[]};
+const total=(arr)=>arr.reduce((s,x)=>s+safeNumber(x.amount),0);
+const allSavings=()=>Object.values(store).reduce((s,m)=>s+total(m?.savings||[]),0);
+const allExpenses=()=>Object.values(store).reduce((s,m)=>s+total(m?.expenses||[]),0);
+const getOrderedMonthKeys=()=>[...months,...Object.keys(store).filter(k=>!months.includes(k)).sort((a,b)=>(parseMonth(a)?.getTime()||0)-(parseMonth(b)?.getTime()||0))];
 
-    // ================= FIREBASE CONFIG =================
-    // Replace DATABASE_URL with the exact URL shown in:
-    // Firebase Console → Realtime Database → Data
-    const firebaseConfig = {
-      apiKey: "AIzaSyChpUI8XbG9oEtRseqDpxLy6yF47wJkz0E",
-      authDomain: "save-13686.firebaseapp.com",
-      databaseURL: "https://save-13686-default-rtdb.firebaseio.com/",
-      projectId: "save-13686",
-      storageBucket: "save-13686.firebasestorage.app",
-      messagingSenderId: "321698828209",
-      appId: "1:321698828209:web:d48d56acfd3615b794f790",
-      measurementId: "G-J5VVGV3G96"
-    };
+function toast(msg,error=false){$("toast").textContent=msg;$("toast").classList.remove("hidden");$("toast").style.background=error?"#b91c1c":"#111827";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function setBusy(id,busy){const b=$(id);if(b){b.disabled=busy;b.classList.toggle("loading",busy)}}
+function userRef(){if(!user)throw Error("Not signed in");return ref(db,`users/${user.uid}/data`)}
+function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{if(!user)return;try{await set(userRef(),store)}catch(e){console.error(e);toast("Save failed. Check your connection and database rules.",true)}},250)}
+function normalizeStore(raw){
+ const result=raw&&typeof raw==="object"?raw:{};
+ for(const key of months){if(!result[key]||typeof result[key]!=="object")result[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};if(!Array.isArray(result[key].expenses))result[key].expenses=[];if(!Array.isArray(result[key].savings))result[key].savings=[];if(!Number.isFinite(Number(result[key].budget)))result[key].budget=DEFAULT_BUDGET}
+ for(const [key,value] of Object.entries(result)){if(!value||typeof value!=="object")continue;if(!Array.isArray(value.expenses))value.expenses=[];if(!Array.isArray(value.savings))value.savings=[];if(!Number.isFinite(Number(value.budget)))value.budget=DEFAULT_BUDGET}
+ return result;
+}
+function renderMonthSelect(){
+ const s=$("monthSelect");s.innerHTML="";
+ getOrderedMonthKeys().forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;if(k===activeMonth)o.selected=true;s.appendChild(o)});
+}
+function currentTotals(){const d=monthData(activeMonth),spent=total(d.expenses||[]),saved=total(d.savings||[]),budget=safeNumber(d.budget)||DEFAULT_BUDGET;return{spent,saved,budget,remaining:budget-spent}}
+function renderOverview(){
+ const t=currentTotals(),percent=t.budget>0?Math.min(100,t.spent/t.budget*100):0;
+ $("budgetValue").textContent=money(t.budget);$("spentValue").textContent=money(t.spent);$("remainingValue").textContent=money(t.remaining);$("totalSavingsValue").textContent=money(allSavings());
+ $("budgetPercent").textContent=Math.round(percent)+"%";$("budgetProgress").style.width=percent+"%";$("budgetProgress").style.background=percent>100?"#ef4444":"linear-gradient(90deg,#6366f1,#8b5cf6)";
+ $("progressSpent").textContent=money(t.spent)+" spent";$("progressBudget").textContent=money(t.budget)+" budget";$("monthSavings").textContent=money(t.saved);$("transactionCount").textContent=(expenses().length).toString();
+ $("categorySummary").innerHTML="";const groups={};expenses().forEach(e=>groups[e.category]=(groups[e.category]||0)+safeNumber(e.amount));
+ const sorted=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+ if(!sorted.length)$("categorySummary").innerHTML='<p class="muted text-sm">No spending recorded yet.</p>';
+ sorted.forEach(([cat,val])=>{const row=document.createElement("div");row.innerHTML=`<div class="flex justify-between text-xs mb-1"><span class="font-semibold">${esc(cat)}</span><span class="muted">${money(val)}</span></div><div class="progress"><span style="width:${t.spent?Math.min(100,val/t.spent*100):0}%;background:#818cf8"></span></div>`;$("categorySummary").appendChild(row)});
+ const activity=[...expenses().map(x=>({...x,type:"Expense"})),...deposits().map(x=>({...x,type:"Saving"}))].sort((a,b)=>(b.createdAt||b.id||0)-(a.createdAt||a.id||0)).slice(0,6);
+ $("recentActivity").innerHTML=activity.length?activity.map(x=>`<div class="surface2 rounded-xl p-3 flex justify-between gap-3"><div><p class="font-semibold text-sm">${esc(x.description)}</p><p class="muted text-xs">${esc(x.date||"")} · ${esc(x.type)}</p></div><strong class="text-sm ${x.type==="Saving"?"text-emerald-500":"text-rose-500"}">${x.type==="Saving"?"+":"−"}${money(x.amount)}</strong></div>`).join(""):'<p class="muted text-sm">No recent activity.</p>';
+}
+function renderExpenses(){
+ const rows=$("expenseRows");rows.innerHTML="";
+ expenses().slice().sort((a,b)=>(b.createdAt||b.id||0)-(a.createdAt||a.id||0)).forEach(e=>{const tr=document.createElement("tr");tr.innerHTML=`<td>${esc(e.date||"—")}</td><td>${esc(e.category)}</td><td>${esc(e.description)}</td><td class="font-bold">${money(e.amount)}</td><td><button class="text-rose-500 font-bold" data-delete-expense="${esc(e.id)}" aria-label="Delete expense">Delete</button></td>`;rows.appendChild(tr)});
+ $("emptyExpenses").classList.toggle("hidden",expenses().length>0);
+}
+function renderSavings(){
+ const rows=$("savingRows");rows.innerHTML="";
+ deposits().slice().sort((a,b)=>(b.createdAt||b.id||0)-(a.createdAt||a.id||0)).forEach(e=>{const tr=document.createElement("tr");tr.innerHTML=`<td>${esc(e.date||"—")}</td><td>${esc(e.description)}</td><td class="font-bold text-emerald-500">${money(e.amount)}</td><td><button class="text-rose-500 font-bold" data-delete-saving="${esc(e.id)}">Delete</button></td>`;rows.appendChild(tr)});
+ $("emptySavings").classList.toggle("hidden",deposits().length>0);
+ const saved=total(deposits()),spent=total(expenses()),share=spent+saved>0?saved/(spent+saved)*100:0;
+ $("savingsAllTime").textContent=money(allSavings());$("savingsThisMonth").textContent=money(saved);$("savingsShare").textContent=Math.round(share)+"%";$("savingsProgress").style.width=share+"%";
+}
+function renderReports(){
+ const year=Number($("reportYear").value)||new Date().getFullYear(),keys=months.filter(k=>parseMonth(k)?.getFullYear()===year);
+ let exp=0,sav=0,bud=0;keys.forEach(k=>{const d=monthData(k);exp+=total(d.expenses||[]);sav+=total(d.savings||[]);bud+=safeNumber(d.budget)});
+ $("yearExpenses").textContent=money(exp);$("yearSavings").textContent=money(sav);$("yearBudget").textContent=money(bud);
+ $("yearChart").innerHTML="";const max=Math.max(1,...keys.map(k=>Math.max(total(monthData(k).expenses||[]),total(monthData(k).savings||[]))));
+ keys.forEach(k=>{const d=monthData(k),e=total(d.expenses||[]),s=total(d.savings||[]),name=parseMonth(k).toLocaleString("en-US",{month:"short"});const row=document.createElement("div");row.innerHTML=`<div class="flex justify-between text-xs mb-1"><span class="font-semibold">${name}</span><span class="muted">Expense ${money(e)} · Savings ${money(s)}</span></div><div class="flex gap-1 h-2"><span title="Expenses" style="width:${e/max*100}%;background:#f87171;border-radius:99px"></span><span title="Savings" style="width:${s/max*100}%;background:#34d399;border-radius:99px"></span></div>`;$("yearChart").appendChild(row)});
+ $("yearRows").innerHTML=keys.map(k=>{const d=monthData(k),e=total(d.expenses||[]),s=total(d.savings||[]),b=safeNumber(d.budget);return `<tr><td>${esc(k)}</td><td>${money(b)}</td><td>${money(e)}</td><td>${money(b-e)}</td><td class="text-emerald-500 font-bold">${money(s)}</td><td><button class="text-indigo-500 font-bold text-xs hover:underline" data-export-month="${esc(k)}">↓ Export</button></td></tr>`}).join("");
+}
+function dateForActiveMonth(){
+ const d=parseMonth(activeMonth);if(!d)return new Date().toISOString().slice(0,10);
+ const now=new Date(),day=(d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth())?now.getDate():1;
+ d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function dateMatchesActiveMonth(value){
+ const d=new Date(value+"T12:00:00"),m=parseMonth(activeMonth);
+ return !!(m&&!Number.isNaN(d.getTime())&&d.getFullYear()===m.getFullYear()&&d.getMonth()===m.getMonth());
+}
+function render(){
+ renderMonthSelect();$("budgetCaption").textContent=activeMonth;
+ renderOverview();renderExpenses();renderSavings();renderReports();
+ const defaultDate=dateForActiveMonth();
+ if(!$("expenseDate").value||!dateMatchesActiveMonth($("expenseDate").value))$("expenseDate").value=defaultDate;
+ if(!$("savingDate").value||!dateMatchesActiveMonth($("savingDate").value))$("savingDate").value=defaultDate;
+}
+function initializeDashboard(){
+ $("loginSection").classList.add("hidden");$("dashboard").classList.remove("hidden");$("headerTitle").textContent=(user.displayName||user.email.split("@")[0])+" Savings";$("displayName").textContent=user.displayName||user.email.split("@")[0];
+ if(unsubscribe)unsubscribe();
+ unsubscribe=onValue(userRef(),snap=>{
+   store=normalizeStore(snap.val());
+   if(!activeMonth){const now=monthKey(new Date().getFullYear(),new Date().getMonth());activeMonth=store[now]?now:monthKey(2026,0)}
+   render();
+ },err=>{console.error(err);toast("Could not load your data. Check Firebase database rules.",true)});
+}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();setBusy("loginBtn",true);try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){console.error(err);toast(authMessage(err),true)}finally{setBusy("loginBtn",false)}});
+window.signup=async()=>{const email=$("email").value.trim(),pass=$("password").value;if(!email||pass.length<6){toast("Enter an email and a password of at least 6 characters.",true);return}setBusy("signupBtn",true);try{const cred=await createUserWithEmailAndPassword(auth,email,pass);await updateProfile(cred.user,{displayName:email.split("@")[0]});await set(ref(db,`users/${cred.user.uid}/data`),{}) ;toast("Account created.")}catch(err){console.error(err);toast(authMessage(err),true)}finally{setBusy("signupBtn",false)}};
+window.resetPassword=async()=>{const email=$("email").value.trim();if(!email){toast("Enter your account email first.",true);return}try{await sendPasswordResetEmail(auth,email);toast("Password reset email sent.")}catch(err){toast(authMessage(err),true)}};
+function authMessage(e){return({"auth/invalid-credential":"Incorrect email or password.","auth/email-already-in-use":"This email already has an account. Sign in instead.","auth/weak-password":"Password must be at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/too-many-requests":"Too many attempts. Try again later.","auth/user-not-found":"No account found with this email."})[e.code]||e.message}
+onAuthStateChanged(auth,u=>{user=u;if(u)initializeDashboard();else{if(unsubscribe){unsubscribe();unsubscribe=null}$("dashboard").classList.add("hidden");$("loginSection").classList.remove("hidden")}});
+$("monthSelect").addEventListener("change",e=>{activeMonth=e.target.value;render()});
+$("expenseCategory").innerHTML=CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join("");
+const today=new Date().toISOString().slice(0,10);$("expenseDate").value=today;$("savingDate").value=today;
+$("expenseForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number($("expenseAmount").value),description=$("expenseDescription").value.trim();if(!(amount>0)||!description)return;const date=$("expenseDate").value;if(!dateMatchesActiveMonth(date)){toast("Choose a date within "+activeMonth+".",true);return}monthData(activeMonth).expenses.push({id:Date.now()+Math.random(),category:$("expenseCategory").value,description,amount,date,createdAt:Date.now()});queueSave();render();e.target.reset();$("expenseDate").value=today;toast("Expense added.")});
+$("savingsForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number($("savingAmount").value),description=$("savingDescription").value.trim(),date=$("savingDate").value;if(!(amount>0)||!description||!date)return;if(!dateMatchesActiveMonth(date)){toast("Choose a date within "+activeMonth+".",true);return;}monthData(activeMonth).savings.push({id:Date.now()+Math.random(),description,amount,date,createdAt:Date.now()});queueSave();render();e.target.reset();$("savingDate").value=today;toast("Savings deposit added.")});
+document.addEventListener("click",e=>{
+ const de=e.target.closest("[data-delete-expense]");if(de){const id=de.dataset.deleteExpense;if(confirm("Delete this expense?")){store[activeMonth].expenses=expenses().filter(x=>String(x.id)!==id);queueSave();render();toast("Expense deleted.")}}
+ const ds=e.target.closest("[data-delete-saving]");if(ds){const id=ds.dataset.deleteSaving;if(confirm("Delete this savings deposit?")){store[activeMonth].savings=deposits().filter(x=>String(x.id)!==id);queueSave();render();toast("Savings deposit deleted.")}}
+ const ex=e.target.closest("[data-export-month]");if(ex){downloadMonthCSV(ex.dataset.exportMonth);}
+});
+window.editBudget=()=>{const v=prompt("Enter monthly budget (₹):",monthData(activeMonth).budget??DEFAULT_BUDGET);if(v===null)return;const n=Number(v);if(!Number.isFinite(n)||n<0){toast("Enter a valid budget.",true);return}monthData(activeMonth).budget=n;queueSave();render();toast("Budget updated.")};
+window.addCustomMonth=()=>{const name=prompt("Enter month and year (example: January 2036):");if(!name)return;const d=new Date(name+" 1");if(Number.isNaN(d.getTime())){toast("Use a valid month and year.",true);return}const key=monthKey(d.getFullYear(),d.getMonth());if(!store[key])store[key]={budget:DEFAULT_BUDGET,expenses:[],savings:[]};activeMonth=key;queueSave();render();toast(key+" added.")};
+window.clearExpenses=()=>{if(!confirm("Delete all expenses for "+activeMonth+"? Savings deposits will remain."))return;monthData(activeMonth).expenses=[];queueSave();render();toast("Expenses cleared.")};
 
-    if (firebaseConfig.databaseURL === "PASTE_YOUR_REALTIME_DATABASE_URL_HERE") {
-      document.body.innerHTML = `
-        <div style="max-width:700px;margin:60px auto;padding:24px;font-family:system-ui;
-                    border:1px solid #ddd;border-radius:16px;background:#fff">
-          <h2 style="margin-top:0">Firebase setup required</h2>
-          <p>Open Firebase Console → Realtime Database → Data and copy your database URL.</p>
-          <p>Then replace <b>PASTE_YOUR_REALTIME_DATABASE_URL_HERE</b> in this HTML file.</p>
-        </div>`;
-      throw new Error("Realtime Database URL has not been configured.");
-    }
+/* --- CSV Export & Modal Logic --- */
+function triggerDownload(rows, filename){
+ const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const auth = getAuth(app);
+function downloadMonthCSV(targetMonth){
+ const d=monthData(targetMonth),
+ rows=[
+  ["Pranava Savings - Monthly Report"],
+  ["Month",targetMonth],
+  ["Budget",d.budget],
+  ["Total expenses",total(d.expenses||[])],
+  ["Remaining budget",safeNumber(d.budget)-total(d.expenses||[])],
+  ["Savings deposits",total(d.savings||[])],
+  [],
+  ["Type","Date","Category","Description","Amount (INR)"]
+ ];
+ (d.expenses||[]).forEach(x=>rows.push(["Expense",x.date||"",x.category||"",x.description||"",x.amount]));
+ (d.savings||[]).forEach(x=>rows.push(["Savings",x.date||"","Savings",x.description||"",x.amount]));
+ triggerDownload(rows,"pranava_savings_"+targetMonth.toLowerCase().replace(/[^a-z0-9]+/g,"_")+".csv");
+ toast("Downloaded "+targetMonth+" report.");
+}
 
-    const DEFAULT_BUDGET = 25000;
-    const CATEGORIES = ["Living", "Home", "Outing", "Petrol", "Saving", "Extra Things", "Online Deliverys", "Snacks", "Skin hair", "Movies"];
-    const ALL_MONTHS = ["January 2026", "February 2026", "March 2026", "April 2026", "May 2026", "June 2026", "July 2026", "August 2026", "September 2026", "October 2026", "November 2026", "December 2026"];
+function downloadMultiMonthCSV(keys, title, filename){
+ let totBud=0, totExp=0, totSav=0;
+ keys.forEach(k=>{
+  const d=monthData(k);
+  totBud+=safeNumber(d.budget);
+  totExp+=total(d.expenses||[]);
+  totSav+=total(d.savings||[]);
+ });
+ const rows=[
+  ["Pranava Savings - "+title],
+  ["Months Included",keys.length],
+  ["Total Budget",totBud],
+  ["Total Expenses",totExp],
+  ["Net Budget Remaining",totBud-totExp],
+  ["Total Savings Deposits",totSav],
+  [],
+  ["Month","Type","Date","Category","Description","Amount (INR)"]
+ ];
+ keys.forEach(k=>{
+  const d=monthData(k);
+  (d.expenses||[]).forEach(x=>rows.push([k,"Expense",x.date||"",x.category||"",x.description||"",x.amount]));
+  (d.savings||[]).forEach(x=>rows.push([k,"Savings",x.date||"","Savings",x.description||"",x.amount]));
+ });
+ triggerDownload(rows, filename);
+ toast("Downloaded "+title+".");
+}
 
-    let currentUser = null;
-    let store = {};
-    let activeMonth = "";
-    let activeCategory = "";
+function updateExportPreviews(){
+ const m=$("exportMonthSelect").value;
+ if(m){
+  const d=monthData(m);
+  const expCount=(d.expenses||[]).length, savCount=(d.savings||[]).length;
+  $("exportMonthPreview").textContent=`${expCount} expense${expCount===1?"":"s"} (${money(total(d.expenses||[]))}) · ${savCount} saving${savCount===1?"":"s"} (${money(total(d.savings||[]))})`;
+ }
+ const y=Number($("exportYearSelect").value);
+ if(y){
+  const yKeys=getOrderedMonthKeys().filter(k=>parseMonth(k)?.getFullYear()===y);
+  let e=0,s=0;yKeys.forEach(k=>{e+=total(monthData(k).expenses||[]);s+=total(monthData(k).savings||[])});
+  $("exportYearPreview").textContent=`Year ${y}: ${money(e)} total expenses · ${money(s)} total savings`;
+ }
+}
 
-    function cleanKey(str) { return str.replace(/[.#$\[\]]/g, "_"); }
+window.toggleExportInputs=()=>{
+ const scope=$("exportScope").value;
+ $("exportMonthGroup").classList.toggle("hidden",scope!=="month");
+ $("exportYearGroup").classList.toggle("hidden",scope!=="year");
+ $("exportAllPreview").classList.toggle("hidden",scope!=="all");
+ updateExportPreviews();
+};
 
-    function userDataRef() {
-      if (!currentUser) throw new Error("Not signed in");
-      return ref(db, 'users/' + currentUser.uid + '/data');
-    }
+window.openExportModal=()=>{
+ const orderedKeys=getOrderedMonthKeys();
+ const mSel=$("exportMonthSelect");
+ mSel.innerHTML="";
+ orderedKeys.forEach(k=>{
+  const d=monthData(k);
+  const hasData=(d.expenses||[]).length>0||(d.savings||[]).length>0;
+  const o=document.createElement("option");
+  o.value=k;
+  o.textContent=k+(hasData?" •":"");
+  if(k===activeMonth)o.selected=true;
+  mSel.appendChild(o);
+ });
 
-    window.saveUsersDb = async function() {
-      if (currentUser) {
-        try {
-          await set(userDataRef(), store);
-        } catch (error) {
-          console.error(error);
-          alert("Could not save your savings data. Please check your connection.");
-        }
-      }
-    };
+ const yearsSet=new Set();
+ orderedKeys.forEach(k=>{const y=parseMonth(k)?.getFullYear();if(y)yearsSet.add(y)});
+ const ySel=$("exportYearSelect");
+ ySel.innerHTML="";
+ const activeYear=parseMonth(activeMonth)?.getFullYear()||new Date().getFullYear();
+ Array.from(yearsSet).sort((a,b)=>a-b).forEach(y=>{
+  const o=document.createElement("option");
+  o.value=y;
+  o.textContent=y;
+  if(y===activeYear)o.selected=true;
+  ySel.appendChild(o);
+ });
 
-    function getDisplayName(user) {
-      return user?.displayName || user?.email?.split('@')[0] || 'User';
-    }
+ $("exportScope").value="month";
+ toggleExportInputs();
+ $("exportModal").classList.remove("hidden");
+};
 
-    window.handleLogin = async function(e) {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const pass = document.getElementById('loginPassword').value;
-      if (!email || !pass) return;
+window.closeExportModal=()=>$("exportModal").classList.add("hidden");
 
-      try {
-        animateButton('loginButton', true);
-        await signInWithEmailAndPassword(auth, email, pass);
-        showToast('Welcome back!');
-      } catch (error) {
-        console.error(error);
-        const messages = {
-          'auth/invalid-credential': 'Incorrect email or password.',
-          'auth/user-not-found': 'No account found with this email.',
-          'auth/wrong-password': 'Incorrect email or password.',
-          'auth/invalid-email': 'Please enter a valid email address.',
-          'auth/too-many-requests': 'Too many attempts. Please try again later.'
-        };
-        showToast(messages[error.code] || error.message, 'error');
-      } finally {
-        animateButton('loginButton', false);
-      }
-    };
+window.runExport=()=>{
+ const scope=$("exportScope").value;
+ if(scope==="month"){
+  downloadMonthCSV($("exportMonthSelect").value);
+ }else if(scope==="year"){
+  const y=Number($("exportYearSelect").value);
+  const yKeys=getOrderedMonthKeys().filter(k=>parseMonth(k)?.getFullYear()===y);
+  downloadMultiMonthCSV(yKeys, `Yearly Report (${y})`, `pranava_savings_year_${y}.csv`);
+ }else if(scope==="all"){
+  const activeKeys=getOrderedMonthKeys().filter(k=>{
+   const d=monthData(k);
+   return (d.expenses||[]).length>0||(d.savings||[]).length>0||k===activeMonth;
+  });
+  downloadMultiMonthCSV(activeKeys, "All-Time Report", "pranava_savings_all_time.csv");
+ }
+ closeExportModal();
+};
 
-    window.handleNewUser = async function() {
-      const email = document.getElementById('loginEmail').value.trim();
-      const pass = document.getElementById('loginPassword').value;
-      if (!email || !pass) { alert("Enter your email and password first."); return; }
-      if (pass.length < 6) { alert("Password must be at least 6 characters."); return; }
+$("exportMonthSelect").addEventListener("change",updateExportPreviews);
+$("exportYearSelect").addEventListener("change",updateExportPreviews);
+$("exportModal").addEventListener("click",e=>{if(e.target===$("exportModal"))closeExportModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("exportModal").classList.contains("hidden"))closeExportModal()});
 
-      try {
-        animateButton('newUserButton', true);
-        const credential = await createUserWithEmailAndPassword(auth, email, pass);
-        const displayName = email.split('@')[0];
-        await updateProfile(credential.user, { displayName });
-        await set(ref(db, 'users/' + credential.user.uid + '/data'), {});
-        showToast("Account created successfully!");
-      } catch (error) {
-        console.error(error);
-        const messages = {
-          'auth/email-already-in-use': 'An account already exists with this email. Click Open Tracker.',
-          'auth/invalid-email': 'Please enter a valid email address.',
-          'auth/weak-password': 'Password must be at least 6 characters.'
-        };
-        showToast(messages[error.code] || error.message, 'error');
-      } finally {
-        animateButton('newUserButton', false);
-      }
-    };
-
-    window.handleResetPassword = async function(e) {
-      e.preventDefault();
-      const email = document.getElementById('resetEmail').value.trim();
-      if (!email) return;
-
-      try {
-        animateButton('resetButton', true);
-        await sendPasswordResetEmail(auth, email);
-        showToast("Password reset email sent. Check your inbox.");
-        showLogin();
-      } catch (error) {
-        console.error(error);
-        const messages = {
-          'auth/user-not-found': 'No account found with this email.',
-          'auth/invalid-email': 'Please enter a valid email address.'
-        };
-        showToast(messages[error.code] || error.message, 'error');
-      } finally {
-        animateButton('resetButton', false);
-      }
-    };
-
-    function openDashboard() {
-      if (!currentUser) return;
-      document.getElementById('loginSection').classList.add('hidden');
-      document.getElementById('dashboardSection').classList.remove('hidden');
-      document.getElementById('dashboardSection').classList.add('dashboard-enter');
-      const displayName = getDisplayName(currentUser);
-      document.getElementById('mainHeaderTitle').innerText = `${displayName} Savings Page`;
-      document.getElementById('userDisplayName').innerText = displayName;
-
-      onValue(userDataRef(), (snapshot) => {
-        store = snapshot.val() || {};
-        initApp();
-      }, (error) => {
-        console.error(error);
-        alert("Unable to read your savings data. Check Firebase Authentication and Database Rules.");
-      });
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      if (user) {
-        openDashboard();
-      } else {
-        document.getElementById('loginSection').classList.remove('hidden');
-        document.getElementById('dashboardSection').classList.add('hidden');
-      }
-    });
-
-    function initApp() {
-      ALL_MONTHS.forEach(m => {
-        if (!store[m]) store[m] = { budget: DEFAULT_BUDGET, expenses: [] };
-        if (!store[m].expenses) store[m].expenses = [];
-      });
-
-      if (!activeMonth) {
-        const currentMonthKey = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
-        activeMonth = store[currentMonthKey] ? currentMonthKey : ALL_MONTHS[0];
-      }
-
-      saveAndRender();
-    }
-
-    window.saveAndRender = function() {
-      saveUsersDb();
-      renderMonthDropdown();
-      renderCategoryList();
-      renderTransactions();
-      calculateTotals();
-      if (activeCategory) renderCategoryHistory();
-    };
-
-    function renderMonthDropdown() {
-      const select = document.getElementById('monthSelect');
-      select.innerHTML = '';
-      ALL_MONTHS.forEach(month => {
-        const option = document.createElement('option');
-        option.value = month;
-        option.textContent = month;
-        if (month === activeMonth) option.selected = true;
-        select.appendChild(option);
-      });
-    }
-
-    window.editBudgetPrompt = function() {
-      const currentB = store[activeMonth]?.budget || DEFAULT_BUDGET;
-      const newB = prompt(`Update monthly budget for ${activeMonth}:`, currentB);
-      const parsed = parseFloat(newB);
-      if (!isNaN(parsed) && parsed >= 0) {
-        store[activeMonth].budget = parsed;
-        saveAndRender();
-      }
-    };
-
-    window.addNewCustomMonth = function() {
-      const name = prompt("Enter new custom month and year (e.g., January 2027):");
-      if (name && name.trim()) {
-        const formatted = name.trim();
-        if (!store[formatted]) {
-          const customBudget = prompt(`Enter budget amount for ${formatted}:`, DEFAULT_BUDGET);
-          const parsedB = parseFloat(customBudget);
-          store[formatted] = {
-            budget: (!isNaN(parsedB) && parsedB > 0) ? parsedB : DEFAULT_BUDGET,
-            expenses: []
-          };
-        }
-        activeMonth = formatted;
-        saveAndRender();
-      }
-    };
-
-    window.changeMonth = function(month) {
-      activeMonth = month;
-      activeCategory = "";
-      document.getElementById('entryForm').classList.add('hidden');
-      document.getElementById('noCategoryPlaceholder').classList.remove('hidden');
-      saveAndRender();
-    };
-
-    function renderCategoryList() {
-      const list = document.getElementById('categoryList');
-      list.innerHTML = '';
-      const currentExpenses = store[activeMonth]?.expenses || [];
-
-      CATEGORIES.forEach(cat => {
-        const catSpent = currentExpenses.filter(e => e.category === cat).reduce((sum, e) => sum + Number(e.amount), 0);
-        const isSelected = cat === activeCategory;
-        const btn = document.createElement('button');
-        btn.className = `w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition flex justify-between items-center ${
-          isSelected ? 'bg-indigo-600 text-white shadow' : 'bg-gray-50 hover:bg-indigo-50 text-gray-700'
-        }`;
-        btn.onclick = () => selectCategory(cat);
-        btn.innerHTML = `<span>${cat}</span><span class="text-xs ${isSelected ? 'text-indigo-200' : 'text-gray-400'}">₹${catSpent}</span>`;
-        list.appendChild(btn);
-      });
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      document.getElementById('activeCategoryTitle').innerText = cat;
-      document.getElementById('entryForm').classList.remove('hidden');
-      document.getElementById('noCategoryPlaceholder').classList.add('hidden');
-      renderCategoryList();
-      renderCategoryHistory();
-    }
-
-    function renderCategoryHistory() {
-      const historyContainer = document.getElementById('activeCategoryHistory');
-      historyContainer.innerHTML = '';
-      const currentExpenses = (store[activeMonth]?.expenses || []).filter(e => e.category === activeCategory);
-
-      if (currentExpenses.length === 0) {
-        historyContainer.innerHTML = `<p class="text-xs text-gray-400 italic py-2">No history items added yet.</p>`;
-        return;
-      }
-
-      currentExpenses.forEach(exp => {
-        const itemDiv = document.createElement('div');
-        itemDiv.className = 'expense-new flex items-center justify-between bg-gray-50 p-2.5 rounded-lg border border-gray-100 text-sm gap-2 theme-input';
-        itemDiv.innerHTML = `
-          <div class="flex-1">
-            <span class="font-medium text-gray-700 block">${exp.description}</span>
-            <span class="text-[10px] text-gray-400 block">${exp.timestamp}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-gray-800">₹${exp.amount}</span>
-            <button onclick="deleteSingleExpense(${exp.id})" class="text-red-400 hover:text-red-600 font-bold px-1">✕</button>
-          </div>`;
-        historyContainer.appendChild(itemDiv);
-      });
-    }
-
-    window.addExpense = function() {
-      const desc = document.getElementById('expenseDesc').value.trim();
-      const amount = parseFloat(document.getElementById('expenseAmount').value);
-      if (!desc || isNaN(amount) || amount <= 0) return;
-
-      const now = new Date();
-      const expense = {
-        id: Date.now(),
-        category: activeCategory,
-        description: desc,
-        amount: amount,
-        timestamp: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      };
-
-      if (!store[activeMonth].expenses) store[activeMonth].expenses = [];
-      store[activeMonth].expenses.push(expense);
-      document.getElementById('expenseDesc').value = '';
-      document.getElementById('expenseAmount').value = '';
-      saveAndRender();
-
-      // Animate the newly added transaction and summary values.
-      setTimeout(() => {
-        const history = document.getElementById('activeCategoryHistory');
-        const last = history?.lastElementChild;
-        if (last) {
-          last.classList.add('expense-new');
-          setTimeout(() => last.classList.remove('expense-new'), 450);
-        }
-        ['monthlyBudget', 'totalSpent', 'remainingBalance'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.classList.remove('value-pop');
-            void el.offsetWidth;
-            el.classList.add('value-pop');
-          }
-        });
-      }, 30);
-      showToast(`Added ₹${amount.toLocaleString()} expense`);
-    };
-
-    window.deleteSingleExpense = function(id) {
-      store[activeMonth].expenses = store[activeMonth].expenses.filter(e => e.id !== id);
-      saveAndRender();
-    };
-
-    function calculateTotals() {
-      const currentData = store[activeMonth] || { budget: DEFAULT_BUDGET, expenses: [] };
-      const totalSpent = (currentData.expenses || []).reduce((sum, e) => sum + Number(e.amount), 0);
-      document.getElementById('monthlyBudget').innerText = (currentData.budget || DEFAULT_BUDGET).toLocaleString();
-      document.getElementById('totalSpent').innerText = totalSpent.toLocaleString();
-      document.getElementById('remainingBalance').innerText = ((currentData.budget || DEFAULT_BUDGET) - totalSpent).toLocaleString();
-    }
-
-    function renderTransactions() {
-      const tbody = document.getElementById('transactionTable');
-      tbody.innerHTML = '';
-      const currentExpenses = store[activeMonth]?.expenses || [];
-
-      if (currentExpenses.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-400">No expenses recorded.</td></tr>`;
-        return;
-      }
-
-      const grouped = {};
-      currentExpenses.forEach(exp => {
-        if (!grouped[exp.category]) grouped[exp.category] = { items: [], total: 0 };
-        grouped[exp.category].items.push(exp);
-        grouped[exp.category].total += Number(exp.amount);
-      });
-
-      Object.entries(grouped).forEach(([cat, data]) => {
-        const tr = document.createElement('tr');
-        const itemsHtml = data.items.map(i => `
-          <div class="flex justify-between items-center py-1 border-b border-gray-100 gap-4">
-            <div><span>${i.description}</span><span class="text-[10px] text-gray-400 block">${i.timestamp}</span></div>
-            <span class="font-semibold text-gray-600">₹${i.amount}</span>
-          </div>`).join('');
-
-        tr.innerHTML = `
-          <td class="p-3 font-semibold text-indigo-700 align-top">${cat}</td>
-          <td class="p-3 align-top">${itemsHtml}</td>
-          <td class="p-3 font-black text-gray-800 align-top">₹${data.total}</td>
-          <td class="p-3 text-right align-top"><button onclick="deleteCategoryExpenses('${cat}')" class="text-red-500 hover:underline text-xs">Clear</button></td>`;
-        tbody.appendChild(tr);
-      });
-    }
-
-    window.exportToCSV = function() {
-      const currentMonthData = store[activeMonth] || { budget: DEFAULT_BUDGET, expenses: [] };
-      const currentExpenses = currentMonthData.expenses || [];
-
-      if (currentExpenses.length === 0) {
-        alert("No transactions available in " + activeMonth + " to export.");
-        return;
-      }
-
-      const budget = currentMonthData.budget || DEFAULT_BUDGET;
-      const totalSpent = currentExpenses.reduce((sum, e) => sum + Number(e.amount), 0);
-      const remaining = budget - totalSpent;
-
-      let csvRows = [];
-      csvRows.push(['Pranava Savings Page - Monthly Report']);
-      csvRows.push(['User Profile', `"${getDisplayName(currentUser)}"`]);
-      csvRows.push(['Month', `"${activeMonth}"`]);
-      csvRows.push(['Monthly Budget', `₹${budget}`]);
-      csvRows.push(['Total Spent', `₹${totalSpent}`]);
-      csvRows.push(['Remaining Balance', `₹${remaining}`]);
-      csvRows.push([]);
-      csvRows.push(['Category', 'Item Description', 'Timestamp', 'Amount (INR)']);
-
-      currentExpenses.forEach(exp => {
-        const escapedDesc = `"${exp.description.replace(/"/g, '""')}"`;
-        const escapedCat = `"${exp.category.replace(/"/g, '""')}"`;
-        const escapedTime = `"${(exp.timestamp || 'N/A').replace(/"/g, '""')}"`;
-        csvRows.push([escapedCat, escapedDesc, escapedTime, exp.amount]);
-      });
-
-      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + csvRows.map(e => e.join(",")).join("\n");
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      const safeFileName = activeMonth.toLowerCase().replace(/[^a-z0-9]/g, "_");
-      link.setAttribute("download", `pranava_savings_${cleanKey(getDisplayName(currentUser))}_${safeFileName}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    };
-
-    window.deleteCategoryExpenses = function(cat) {
-      store[activeMonth].expenses = store[activeMonth].expenses.filter(e => e.category !== cat);
-      saveAndRender();
-    };
-
-    window.clearMonthData = function() {
-      store[activeMonth].expenses = [];
-      saveAndRender();
-    };
-
-    // ================= THEME =================
-    function applyTheme(theme) {
-      const root = document.documentElement;
-      root.classList.toggle('dark', theme === 'dark');
-      localStorage.setItem('pranava-theme', theme);
-
-      const icon = theme === 'dark' ? '☀️' : '🌙';
-      const a = document.getElementById('themeIcon');
-      const b = document.getElementById('dashboardThemeIcon');
-      if (a) a.textContent = icon;
-      if (b) b.textContent = icon;
-    }
-
-    window.toggleTheme = function() {
-      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-      document.documentElement.classList.add('theme-transition');
-      applyTheme(next);
-      setTimeout(() => document.documentElement.classList.remove('theme-transition'), 350);
-    };
-
-    // Restore saved theme, otherwise follow the device preference.
-    const savedTheme = localStorage.getItem('pranava-theme');
-    const initialTheme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(initialTheme);
-
-    // ================= UI HELPERS =================
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('toast');
-      if (!toast) return;
-      toast.textContent = message;
-      toast.className = 'fixed left-1/2 bottom-5 z-50 -translate-x-1/2 px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold max-w-[90vw] text-center';
-      toast.classList.add(type === 'error' ? 'bg-red-600' : 'bg-gray-900', 'text-white');
-      toast.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
-    }
-
-    function animateButton(id, loading) {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      btn.classList.toggle('loading-btn', loading);
-      btn.disabled = loading;
-    }
-
-    window.showResetPassword = () => {
-      document.getElementById('loginForm').classList.add('hidden');
-      document.getElementById('resetForm').classList.remove('hidden');
-      document.getElementById('loginSection').classList.add('login-card');
-    };
-
-    window.showLogin = () => {
-      document.getElementById('resetForm').classList.add('hidden');
-      document.getElementById('loginForm').classList.remove('hidden');
-    };
-
-    window.logout = async () => {
-      try {
-        await signOut(auth);
-        showToast('Signed out successfully');
-      } catch (error) {
-        console.error(error);
-        showToast('Could not sign out', 'error');
-      }
-    };
-  </script>
+window.showTab=id=>{document.querySelectorAll(".tab-panel").forEach(p=>p.classList.add("hidden"));$("tab-"+id).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="reports")renderReports()};
+$("reportYear").innerHTML=Array.from({length:END_YEAR-START_YEAR+1},(_,i)=>`<option value="${START_YEAR+i}">${START_YEAR+i}</option>`).join("");$("reportYear").value=Math.min(END_YEAR,Math.max(START_YEAR,new Date().getFullYear()));$("reportYear").addEventListener("change",renderReports);
+window.logout=async()=>{try{if(unsubscribe){unsubscribe();unsubscribe=null}await signOut(auth);toast("Signed out.")}catch(e){toast("Could not sign out.",true)}};
+function applyTheme(t){document.documentElement.classList.toggle("dark",t==="dark");localStorage.setItem("pranava-theme",t);$("loginThemeIcon").textContent=$("dashThemeIcon").textContent=t==="dark"?"☀️":"🌙"}
+window.toggleTheme=()=>applyTheme(document.documentElement.classList.contains("dark")?"light":"dark");
+applyTheme(localStorage.getItem("pranava-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+</script>
 </body>
 </html>
